@@ -1,0 +1,36 @@
+{
+    "STU027": {
+        "student_id": "STU027",
+        "name": "Rahul",
+        "academic_level": "3rd Year",
+        "branch": "Computer Science",
+        "learning_goals": [
+            "Improve Machine Learning skills",
+            "Prepare for technical interviews",
+            "Build a Machine Learning project"
+        ],
+        "target_concepts": [
+            "Linear Regression",
+            "Decision Trees",
+            "Random Forest"
+        ],
+        "known_concepts": [
+            "Python",
+            "Pandas",
+            "NumPy"
+        ],
+        "weak_concepts": [
+            "Statistics",
+            "Model Evaluation"
+        ],
+        "learning_preferences": {
+            "style": "visual",
+            "practice": "yes"
+        },
+        "performance_history": {
+            "Python": 88,
+            "Pandas": 76,
+            "Machine Learning": 62
+        }
+    }
+}
