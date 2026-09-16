@@ -11,7 +11,7 @@
 * **Aniketh** — Nudge & Dependency Management Agent  
 * **Sushmitha** — System Evaluation & Analytics Module  
 * **Sahasra** — Orchestrator & Student Chat Interface
-* **Taushree** - Student Dashboard and User Experince
+* **Tanushree** - Student Dashboard and User Experince
 # 🧠 SAGE — Adaptive AI Learning & Mastery System
 
 > **The goal is not to keep the student with the AI. The goal is to make the student capable without the AI.**
