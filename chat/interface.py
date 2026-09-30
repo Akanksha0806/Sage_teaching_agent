@@ -17,7 +17,12 @@ def start_chat():
     print("\nType 'exit' to end the session.\n")
 
     while True:
-        message = input("You: ")
+
+        message = input("You: ").strip()
+
+        if not message:
+            print("SAGE: Please enter a request.")
+            continue
 
         if message.lower() == "exit":
             print("SAGE: Goodbye!")
@@ -29,15 +34,41 @@ def start_chat():
         )
 
         if not result["success"]:
-            print("SAGE:", result["message"])
+            print("\nSAGE:", result["message"])
             continue
 
         print("\nSAGE:")
         print("Hello", result["student_name"])
-        print("Your request:", result["message"])
+
+        print("Request:", result["message"])
+
+        print("Routed to:", result["route"])
 
         print("\nStudent Context:")
-        print(result["context"])
+        print("Learning goals:",
+              result["context"]["learning_goals"])
+
+        print("Target concepts:",
+              result["context"]["target_concepts"])
+
+        print("Known concepts:",
+              result["context"]["known_concepts"])
+
+        print("Weak concepts:",
+              result["context"]["weak_concepts"])
+
+        print("Learning preferences:",
+              result["context"]["learning_preferences"])
+
+        print("\nAgent Response:")
+
+        agent_result = result["agent_result"]
+
+        if agent_result["success"]:
+            print(agent_result["response"])
+        else:
+            print(agent_result["message"])
+
         print()
 
 
