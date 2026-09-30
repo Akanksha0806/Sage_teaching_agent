@@ -1,3 +1,0 @@
-# Strategy & Curriculum Planning Agent Dependencies
-# Compatible with Python 3.10+ (Standard Library pure python support included)
-pytest>=7.0.0
