@@ -45,6 +45,7 @@ class Orchestrator:
 
         text = message.lower()
 
+        # 1. Diagnostic requests
         if any(word in text for word in [
             "diagnose",
             "mistake",
@@ -54,7 +55,24 @@ class Orchestrator:
         ]):
             return "diagnostic"
 
+        # 2. RAG / learning-content requests
+        # Check this before strategy because words like
+        # "learning notes" should go to RAG.
         if any(word in text for word in [
+            "material",
+            "notes",
+            "example",
+            "examples",
+            "content"
+        ]):
+            return "rag"
+
+        # 3. Strategy / teaching requests
+        # Use complete words so "learn" does not accidentally
+        # match inside "learning".
+        words = text.split()
+
+        if any(word in words for word in [
             "learn",
             "explain",
             "teach",
@@ -62,22 +80,22 @@ class Orchestrator:
         ]):
             return "strategy"
 
+        # Also handle phrases such as:
+        # "I want to learn machine learning"
+        if "learn" in text:
+            return "strategy"
+
+        # 4. Practice requests
         if any(word in text for word in [
             "practice",
             "quiz",
             "question",
+            "questions",
             "test"
         ]):
             return "practice"
 
-        if any(word in text for word in [
-            "material",
-            "notes",
-            "example",
-            "content"
-        ]):
-            return "rag"
-
+        # 5. Evaluation / mastery requests
         if any(word in text for word in [
             "evaluate",
             "score",
@@ -86,6 +104,7 @@ class Orchestrator:
         ]):
             return "evaluation"
 
+        # 6. General request
         return "general"
 
     def call_agent(self, agent_name, request):
@@ -98,6 +117,7 @@ class Orchestrator:
 
         agent = self.agents.get(agent_name)
 
+        # Agent has not been implemented/registered yet
         if agent is None:
             return {
                 "success": False,
@@ -109,6 +129,7 @@ class Orchestrator:
             }
 
         try:
+            # Check whether the agent supports process()
             if hasattr(agent, "process"):
                 result = agent.process(request)
 
@@ -118,6 +139,7 @@ class Orchestrator:
                     "response": result
                 }
 
+            # Agent exists but does not have the expected interface
             return {
                 "success": False,
                 "agent": agent_name,
@@ -128,6 +150,7 @@ class Orchestrator:
             }
 
         except Exception as error:
+            # Prevent one agent failure from crashing SAGE
             return {
                 "success": False,
                 "agent": agent_name,
@@ -137,11 +160,23 @@ class Orchestrator:
     def process_request(self, student_id, message):
         """
         Main entry point for student requests.
+
+        Flow:
+        Student request
+              ↓
+        Student Context
+              ↓
+        Request Routing
+              ↓
+        Selected Agent
+              ↓
+        Unified Response
         """
 
         # Step 1: Retrieve student context
         context = self.get_student_context(student_id)
 
+        # Handle unknown student
         if context is None:
             return {
                 "success": False,
