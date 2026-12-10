@@ -1,0 +1,11 @@
+Deep Learning & Neural Network Architectures
+
+A neural network composes affine layers (Wx + b) with non-linear activation functions (ReLU, GELU, sigmoid).
+Without non-linear activations, stacked linear layers mathematically collapse into a single linear transformation.
+
+Training Loop:
+1. Forward pass computes predictions and loss.
+2. Backpropagation applies the chain rule to compute gradients with respect to each weight.
+3. Optimizers (SGD with momentum, Adam) update weights.
+Techniques like Dropout, Batch/Layer Normalization, and residual skip connections stabilize deep network training and reduce overfitting.
+

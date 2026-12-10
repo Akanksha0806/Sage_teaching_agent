@@ -1,0 +1,12 @@
+# SAGE — Adaptive AI Learning & Mastery System
+# Core server dependencies (required)
+fastapi>=0.110.0
+pydantic>=2.0
+uvicorn[standard]>=0.29.0
+
+# Vector search backend — upgrades RAG from TF-IDF to semantic embeddings.
+# ChromaDB uses onnxruntime under the hood (no PyTorch required).
+# sentence-transformers is optional — only needed if you want to supply your own
+# PyTorch-based embeddings (requires PyTorch DLLs to be loadable on the host).
+chromadb>=0.5.0
+# sentence-transformers>=3.0.0

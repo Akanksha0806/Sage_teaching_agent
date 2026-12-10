@@ -1,0 +1,10 @@
+Python Fundamentals & Data Structures
+
+Python's core built-in containers trade mutability, ordering, and lookup complexity:
+- list: mutable ordered sequence with O(1) amortized append and O(n) membership checks (`x in my_list`).
+- tuple: immutable ordered sequence; hashable when all elements are hashable, making tuples valid dictionary keys.
+- dict: hash-table key-value mapping with O(1) average lookup/insert; keys must be immutable/hashable so their hash never changes.
+- set: unordered collection of unique hashable items supporting O(1) average membership checks and fast union/intersection operations.
+
+Functions encapsulate reusable logic; avoid mutable default arguments (like `def f(items=[]):`) because default values are evaluated once at function definition time.
+

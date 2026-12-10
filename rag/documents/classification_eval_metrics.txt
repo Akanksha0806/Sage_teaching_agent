@@ -1,0 +1,13 @@
+Classification Models & Evaluation Metrics
+
+Classification predicts discrete class labels (e.g., logistic regression outputs probabilities via sigmoid; decision trees split features greedily by Gini impurity or entropy).
+
+Why Accuracy Fails on Imbalanced Data:
+If 99% of examples are negative, predicting negative for everything gets 99% accuracy while missing all positive cases.
+
+Key Metrics from the Confusion Matrix:
+- Precision = TP / (TP + FP): how reliable positive predictions are.
+- Recall (Sensitivity) = TP / (TP + FN): how many actual positives were caught.
+- F1-Score: harmonic mean of Precision and Recall.
+- ROC-AUC / PR-AUC: threshold-independent ranking quality across decision thresholds.
+

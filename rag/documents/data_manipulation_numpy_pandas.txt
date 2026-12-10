@@ -1,0 +1,9 @@
+Data Manipulation with NumPy & Pandas
+
+NumPy arrays (ndarray) store homogeneous typed data in contiguous memory buffers.
+Vectorized operations execute compiled C/SIMD loops without Python per-element interpreter overhead, making them orders of magnitude faster than Python for-loops.
+Broadcasting lets NumPy combine arrays of compatible shapes without copying data.
+
+Pandas builds labeled tabular structures (Series and DataFrame) on top of NumPy.
+Best practices: inspect missing values (`isna()`), avoid chained indexing (`df.loc[mask, col]`), and prefer vectorized column operations or `.groupby().agg()` over `.iterrows()`.
+

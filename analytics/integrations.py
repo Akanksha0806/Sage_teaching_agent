@@ -5,8 +5,8 @@ from dataclasses import replace
 from datetime import datetime
 from typing import Any, Optional
 
-from ..mastery_evaluator import MasteryEvaluator
-from ..models import DiagnosticResult, PerformanceFeedback
+from planner.mastery_evaluator import MasteryEvaluator
+from planner.models import DiagnosticResult, PerformanceFeedback
 from .models import AnalyticsRecord
 
 

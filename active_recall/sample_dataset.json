@@ -1,0 +1,132 @@
+[
+  {
+    "id": "q-001",
+    "prompt": "What is the primary constraint imposed by Python's Global Interpreter Lock (GIL) on multi-threaded CPU-bound programs in CPython?",
+    "question_type": "multiple_choice",
+    "difficulty": "intermediate",
+    "target_concept": "Python Concurrency & Memory Management",
+    "targeted_gap": "Confusing multi-threading concurrency with multi-core parallel execution",
+    "options": [
+      "It prevents multiple threads from executing Python bytecodes concurrently on multiple CPU cores.",
+      "It prohibits threads from making non-blocking I/O network operations simultaneously.",
+      "It enforces single-threaded garbage collection by disabling cyclic reference counting.",
+      "It forces all multi-threaded programs to run inside a single asynchronous event loop."
+    ],
+    "correct_answer": "It prevents multiple threads from executing Python bytecodes concurrently on multiple CPU cores.",
+    "explanation": "In CPython, the GIL is a mutex designed to make reference counting thread-safe. As a consequence, only one native thread can execute Python bytecodes at any instant, meaning CPU-bound tasks cannot utilize multiple cores simultaneously via the threading module.",
+    "evaluation_rubric": [
+      "1.0: Correctly identifies the restriction on parallel bytecode execution across multiple CPU cores.",
+      "0.0: Confuses the GIL with I/O blocking, garbage collection, or async event loops."
+    ],
+    "hints": [
+      "Consider how CPython protects its internal reference counters across OS threads.",
+      "Focus on multi-core CPU scaling vs single-core execution."
+    ],
+    "source_reference": "CPython Internals: Threading and the GIL"
+  },
+  {
+    "id": "q-002",
+    "prompt": "How does L1 regularization (Lasso) differ mathematically and practically from L2 regularization (Ridge) regarding feature selection in regression models?",
+    "question_type": "open_ended",
+    "difficulty": "advanced",
+    "target_concept": "Machine Learning: Regularization & Optimization",
+    "targeted_gap": "Misunderstanding how penalty geometry drives sparsity in L1 vs weight shrinkage in L2",
+    "options": null,
+    "correct_answer": "L1 regularization adds the sum of absolute parameter values (|w|) to the loss function, which causes its diamond-shaped constraint contour to hit coordinate axes at vertices, driving uninformative feature weights strictly to zero (producing sparse models and performing automated feature selection). In contrast, L2 regularization adds the sum of squared weights (w^2), whose circular contour shrinks weights towards zero asymptotically without driving them strictly to zero.",
+    "explanation": "The non-differentiable sharp corners of the L1 norm at zero coordinates encourage gradient optimization paths to terminate exactly on axes where coefficients equal zero, inherently conducting feature selection.",
+    "evaluation_rubric": [
+      "1.0: Clearly distinguishes L1 (absolute penalty, corner geometry, induces exact sparsity/feature selection) from L2 (squared penalty, spherical geometry, uniform shrinkage without exact zeros).",
+      "0.7: States that L1 produces sparse models/zeros and L2 shrinks weights, but lacks geometric or mathematical justification.",
+      "0.3: Vaguely mentions that both prevent overfitting without identifying the sparsity difference.",
+      "0.0: Incorrectly states that L2 produces sparse models or confuses regularization with optimization algorithms."
+    ],
+    "hints": [
+      "Visualize the geometry of the constraint regions (diamond vs circle).",
+      "Think about which penalty forces coefficients strictly to zero."
+    ],
+    "source_reference": "Elements of Statistical Learning: Regularization"
+  },
+  {
+    "id": "q-003",
+    "prompt": "In relational database engines, a B+ Tree index stores all table record pointers or row data exclusively in the ___ nodes, while internal nodes only store navigation keys.",
+    "question_type": "fill_in_the_blank",
+    "difficulty": "beginner",
+    "target_concept": "Database Indexing & Storage Engines",
+    "targeted_gap": "Differentiating B-Tree node contents from B+ Tree leaf-exclusive storage",
+    "options": null,
+    "correct_answer": "leaf",
+    "explanation": "In a B+ Tree, internal nodes act purely as a navigational routing index containing search keys and child page pointers. All actual payload data or tuple pointers reside exclusively in the leaf nodes, which are linked as a doubly-linked list for fast range scans.",
+    "evaluation_rubric": [
+      "1.0: Exact identification of 'leaf' (or 'leaf nodes').",
+      "0.0: Any incorrect node type such as 'root', 'internal', or 'parent'."
+    ],
+    "hints": [
+      "Think of the lowest tier of the tree hierarchy.",
+      "These nodes are linked together horizontally for range scans."
+    ],
+    "source_reference": "Database Systems: Index Architecture"
+  },
+  {
+    "id": "q-004",
+    "prompt": "According to the CAP theorem for distributed data stores, during a network partition, a system can maintain both strong Consistency (linearizability) and 100% Availability simultaneously.",
+    "question_type": "true_false",
+    "difficulty": "intermediate",
+    "target_concept": "Distributed Systems: CAP Theorem & Consistency",
+    "targeted_gap": "Assuming all three CAP properties can be simultaneously satisfied during network faults",
+    "options": null,
+    "correct_answer": "False",
+    "explanation": "The CAP theorem proves that in the presence of a network partition (P), a distributed system must choose between Consistency (returning errors or waiting rather than returning stale data) and Availability (returning available responses even if potentially out-of-date across partitioned nodes). You cannot guarantee both.",
+    "evaluation_rubric": [
+      "1.0: Correctly identifies the statement as False and recognizes the fundamental trade-off forced by network partitions.",
+      "0.0: Marks True."
+    ],
+    "hints": [
+      "Consider what happens when messages between two servers cannot be delivered.",
+      "Can an isolated replica serve the latest write that happened on another isolated replica without communicating?"
+    ],
+    "source_reference": "Distributed Systems: Principles and Paradigms"
+  },
+  {
+    "id": "q-005",
+    "prompt": "Card: How does competitive inhibition affect the enzyme kinetics parameters Km and Vmax?",
+    "question_type": "flashcard",
+    "difficulty": "intermediate",
+    "target_concept": "Biochemistry: Enzyme Kinetics & Inhibition",
+    "targeted_gap": "Confusing competitive inhibition effects with non-competitive or uncompetitive changes",
+    "options": null,
+    "correct_answer": "Competitive inhibitors bind to the active site: Km increases (apparent affinity decreases because higher substrate concentration is required to reach half-maximal velocity), while Vmax remains unchanged (can be overcome by saturating substrate concentrations).",
+    "explanation": "Because competitive inhibitors compete directly with the substrate for the catalytic active site, infinitely high substrate concentrations outcompete the inhibitor, preserving maximum reaction rate Vmax while shifting the apparent Km higher.",
+    "evaluation_rubric": [
+      "1.0: Accurately identifies that Km increases while Vmax remains unchanged, explaining the competitive active-site mechanism.",
+      "0.5: Correctly identifies the change in Km or Vmax, but gets one parameter incorrect or omitted.",
+      "0.0: Inverts both parameters or confuses with allosteric non-competitive inhibition (decreasing Vmax)."
+    ],
+    "hints": [
+      "Can the inhibitor be out-competed if you flood the solution with substrate?",
+      "Think about whether the catalytic machinery itself is damaged."
+    ],
+    "source_reference": "Biochemistry: Michaelis-Menten Kinetics"
+  },
+  {
+    "id": "q-006",
+    "prompt": "You are profiling a distributed web service where a high-throughput endpoint uses Write-Through caching. Under sudden traffic spikes, database write latencies climb dramatically. Propose an alternative caching strategy and analyze its performance and consistency trade-offs.",
+    "question_type": "open_ended",
+    "difficulty": "advanced",
+    "target_concept": "System Design: Caching Architectures",
+    "targeted_gap": "Evaluating write-through vs write-behind (write-back) trade-offs under high write concurrency",
+    "options": null,
+    "correct_answer": "Switch to Write-Behind (Write-Back) caching or an asynchronous message queue buffer. In Write-Back caching, updates are written synchronously only to the fast in-memory cache, and asynchronously flushed in batches to the primary database. Trade-offs: Substantially decreases write latency and absorbs spike traffic, but introduces the risk of data loss if the cache node crashes before pending dirty writes are flushed, and requires complex cache eviction and dirty-flag tracking.",
+    "explanation": "Write-Through caching incurs synchronous database writes on every mutation, which forms a bottleneck under write spikes. Write-Back decouples user request latency from database disk persistence.",
+    "evaluation_rubric": [
+      "1.0: Recommends Write-Behind / Write-Back (or async queued persistence), articulates latency improvement, and explicitly details consistency/durability risks (data loss on crash, dirty reads).",
+      "0.6: Recommends Write-Behind or async queues, but fails to mention data loss vulnerability or persistence trade-offs.",
+      "0.2: Suggests read-only caching solutions (like Cache-Aside) that do not solve write latency bottlenecks.",
+      "0.0: Irrelevant or technically flawed answer."
+    ],
+    "hints": [
+      "How can you acknowledge client writes immediately without waiting for disk I/O?",
+      "What happens if memory fails before changes reach persistent storage?"
+    ],
+    "source_reference": "Distributed Systems Architecture: Caching Patterns"
+  }
+]

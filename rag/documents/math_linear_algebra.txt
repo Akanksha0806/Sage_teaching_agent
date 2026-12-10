@@ -1,0 +1,10 @@
+Linear Algebra & Vector Calculus Basics
+
+Vectors represent feature inputs and model parameters in n-dimensional space. The dot product w · x measures alignment and forms the core of linear models and attention scores.
+Matrix multiplication transforms batches of feature vectors simultaneously: Y = XW + b.
+
+Calculus & Gradients:
+The gradient ∇L(w) is the vector of partial derivatives pointing in the direction of steepest ascent of loss L.
+To minimize loss, gradient descent updates weights opposite to the gradient: w <- w - eta * ∇L(w), where eta is the learning rate.
+The chain rule propagates error gradients backward through composed functions (backpropagation).
+

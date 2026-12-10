@@ -1,0 +1,10 @@
+Arrays, Recursion & Big-O Analysis
+
+Arrays store elements in contiguous memory locations, enabling O(1) random access via index arithmetic: address = base + index * element_size.
+Inserting or deleting in the middle of an array takes O(n) time because subsequent elements must shift.
+
+Recursion solves a problem by reducing it to smaller subproblems until reaching a base case.
+Every active recursive call allocates a stack frame on the call stack, giving O(depth) auxiliary space complexity. Missing or unreachable base cases cause stack overflow.
+
+Common Big-O complexities from fastest to slowest: O(1) constant, O(log n) logarithmic, O(n) linear, O(n log n) linearithmic, O(n^2) quadratic.
+
