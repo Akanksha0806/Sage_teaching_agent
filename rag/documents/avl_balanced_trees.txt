@@ -1,0 +1,13 @@
+Self-Balancing AVL Trees & Rotations
+
+An AVL tree is a self-balancing Binary Search Tree that keeps worst-case height at O(log n) after every insertion and deletion.
+
+Balance Factor Invariant:
+For every node, balance_factor = height(left) - height(right) must remain in {-1, 0, +1}.
+
+Four Rotation Cases when |balance_factor| > 1:
+- Left-Left (LL): single Right rotation on the unbalanced node.
+- Right-Right (RR): single Left rotation on the unbalanced node.
+- Left-Right (LR): double rotation — Left rotation on the left child, then Right rotation on the unbalanced node.
+- Right-Left (RL): double rotation — Right rotation on the right child, then Left rotation on the unbalanced node.
+

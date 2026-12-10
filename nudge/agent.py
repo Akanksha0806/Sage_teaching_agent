@@ -122,6 +122,7 @@ class NudgeDependencyAgent:
                 else:
                     result["message"] = "Explain where you got stuck so we can review that step together."
                     result["trigger"] = "review_concept"
+                    result["hints_exhausted"] = True  # Flag for UI to show chat link
 
         metrics = self._metrics(state, concept)
         # Proposed demo thresholds, not measures of mastery or addiction.

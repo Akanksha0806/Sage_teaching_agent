@@ -1,489 +1,251 @@
-# minimal-effort
-### 👥 Squad 4
+# SAGE — Adaptive AI Learning & Mastery System
 
-**TL:** Yenduru Akanksha (Architecture & Integration)  
-* **Samhitha** — Student Context & Profile Agent  
-* **Srihitha** — Diagnostic & Gap Identifier  
-* **Jetin** — Strategy & Curriculum Planning Agent  
-* **Jaishna** — Content Retrieval & Knowledge Base (RAG)  
-* **Vaishnavi** — Active Recall & Practice Generator  
-* **Vikhyath** — Evaluation & Mastery Tracker  
-* **Aniketh** — Nudge & Dependency Management Agent  
-* **Sushmitha** — System Evaluation & Analytics Module  
-* **Sahasra** — Orchestrator & Student Chat Interface
-* **Tanushree** - Student Dashboard and User Experince
-# 🧠 SAGE — Adaptive AI Learning & Mastery System
-
-> **The goal is not to keep the student with the AI. The goal is to make the student capable without the AI.**
-
-SAGE is a **goal-oriented, multi-agent AI learning system** designed to help students achieve **long-term concept mastery** rather than simply providing answers.
-
-Unlike conventional AI assistants that follow a simple:
-
-```text
-Student Question → AI Response
-```
-
-SAGE follows a continuous learning feedback loop:
-
-```text
-Perceive → Reason → Plan → Act → Observe → Adapt ↺
-```
-
-The system understands the learner's background, diagnoses knowledge gaps, creates a personalized learning strategy, provides relevant content, generates practice, evaluates performance, and continuously adapts until the learning objective is achieved.
+An AI-powered tutoring platform that adapts to each student's pace and learning style. SAGE uses a multi-agent architecture to plan personalised learning paths, generate active-recall questions, evaluate answers, and provide contextual hints — across DSA and Python/ML tracks.
 
 ---
 
-# 🎯 Objectives
+## Table of Contents
 
-SAGE is designed to:
-
-* Understand each student's learning background and goals.
-* Identify knowledge gaps and misconceptions.
-* Create personalized learning paths.
-* Retrieve relevant educational content using RAG.
-* Generate targeted active-recall exercises.
-* Evaluate student responses and track mastery.
-* Provide hints without creating excessive dependency on AI.
-* Measure long-term learning effectiveness and retention.
-* Adapt the learning strategy based on student performance.
-* Encourage students to become independent learners.
-
----
-
-# 🏗️ Work Breakdown Structure
-
-| #      | Module                                       | Owner         | Domain                                                                                            | Data Needed                                                                           | Tools                                             | Output                                                                                         |
-| ------ | -------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| **1**  | **Student Context & Profile Agent**          | Samhitha      | Capture learning history, background, and goals                                                   | Historical performance, learning preferences, target concepts                         | LLM + Persistent Memory / DB                      | Personalized learner state & baseline context                                                  |
-| **2**  | **Diagnostic & Gap Identifier**              | Srihitha      | Diagnose current understanding and identify misconceptions                                        | Quiz responses, user queries, mistake logs                                            | LLM + Diagnostic Prompts / Classifiers            | Detailed gap analysis & error classification                                                   |
-| **3**  | **Strategy & Curriculum Planning Agent**     | Jetin         | Determine optimal teaching strategy and pedagogical approach                                      | Learner state, gap analysis, target mastery metrics                                   | LangChain / CrewAI Planner                        | Adaptive step-by-step learning path                                                            |
-| **4**  | **Content Retrieval & Knowledge Base (RAG)** | Jaishna       | Retrieve relevant explanations, examples, and study materials                                     | Educational content, textbook data, concept maps                                      | ChromaDB / Vector DB + RAG                        | Contextualized concept guides & examples                                                       |
-| **5**  | **Active Recall & Practice Generator**       | Vaishnavi     | Generate targeted practice questions and exercises                                                | Target concepts, difficulty levels, past errors                                       | Question Generator Tool / LLM                     | Dynamic practice problems & quizzes                                                            |
-| **6**  | **Evaluation & Mastery Tracker**             | Vikhyath      | Assess student responses and track progress toward mastery                                        | Student answer inputs, rubric criteria, past mastery scores                           | Assessment Module + Math/Logic Evaluator          | Score breakdown, feedback, & updated mastery index                                             |
-| **7**  | **Nudge & Dependency Management Agent**      | Aniketh       | Provide scaffolding/hints and encourage independent problem-solving                               | Hint dependency metrics, prompt frequency                                             | Behavioral Rules + LLM                            | Purposeful hints & dependency reduction triggers                                               |
-| **8**  | **System Evaluation & Analytics Module**     | Sushmitha     | Measure teaching effectiveness and long-term retention                                            | Pre/post scores, attempt counts, retention data                                       | Analytics Engine + Evaluation Metrics             | Learning outcome metrics & efficiency reports                                                  |
-| **9**  | **Orchestrator & Student Chat Interface**    | Sahasra       | Route queries, manage multi-agent feedback loop, and present responses                            | Outputs from Modules 1–8                                                              | LangChain / CrewAI Orchestrator                   | Unified, interactive learning session                                                          |
-| **10** | **System Architecture & Integration**        | **Akanksha**  | **Team Lead — Overall system architecture and integration of all modules**                        | **Module interfaces, data flow, agent communication, system architecture**            | **System Architecture + Multi-Agent Integration** | **Integrated SAGE system architecture and coordinated multi-agent workflow**                   |
-| **11** | **Student Dashboard & User Experience**      | **Tanushree** | **Design and develop the student-facing interface for learning, practice, progress, and mastery** | **Learner profile, learning path, quiz results, mastery scores, feedback, analytics** | **React / HTML-CSS-JavaScript / Streamlit**       | **Interactive student dashboard, learning interface, progress visualization, and practice UI** |
+1. [Quick Start (local dev)](#1-quick-start-local-dev)
+2. [Environment Variables](#2-environment-variables)
+3. [Project Structure](#3-project-structure)
+4. [Architecture Overview](#4-architecture-overview)
+5. [Hosting / Deployment](#5-hosting--deployment)
+   - [Option A — Railway (recommended, free tier)](#option-a--railway-recommended-free-tier)
+   - [Option B — Render](#option-b--render)
+   - [Option C — Docker (self-hosted / VPS)](#option-c--docker-self-hosted--vps)
+   - [Option D — Heroku](#option-d--heroku)
+6. [Adding a Real LLM Key](#6-adding-a-real-llm-key)
+7. [Running Tests](#7-running-tests)
 
 ---
 
-# 🔄 SAGE Learning Loop
+## 1. Quick Start (local dev)
 
-SAGE is built around a continuous feedback loop rather than a one-time question-answer interaction.
+### Prerequisites
 
-### Traditional AI Assistant
+- Python 3.11+
+- Node.js 18+
 
-```text
-┌──────────────────────┐
-│   Student Question   │
-└──────────┬───────────┘
-           ↓
-┌──────────────────────┐
-│     AI Response      │
-└──────────────────────┘
+### Backend
+
+```bash
+# 1. Clone and enter the repo
+git clone <your-repo-url>
+cd minimal-effort
+
+# 2. Install Python dependencies
+pip install -r requirements.txt
+
+# 3. Copy the env template and add your API key (optional — app works without one)
+cp .env.example .env
+# edit .env and set GEMINI_API_KEY or OPENAI_API_KEY
+
+# 4. Start the API server (port 8000, with hot-reload for development)
+set SAGE_DEV=true        # Windows PowerShell
+python -m uvicorn api.server:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### SAGE
+### Frontend
 
-```text
-┌────────────────────────────────────────────────────────────────────┐
-│                                                                    │
-│  Student                                                           │
-│     ↓                                                              │
-│  Understand Context                                                │
-│     ↓                                                              │
-│  Diagnose                                                          │
-│     ↓                                                              │
-│  Choose Strategy                                                   │
-│     ↓                                                              │
-│  Teach                                                              │
-│     ↓                                                              │
-│  Practice / Active Recall                                          │
-│     ↓                                                              │
-│  Evaluate                                                          │
-│     ↓                                                              │
-│  Identify Gap                                                      │
-│     ↓                                                              │
-│  Adapt                                                              │
-│     ↓                                                              │
-│  ┌───────────────────────┐                                         │
-│  │ Is Mastery Achieved?  │                                         │
-│  └───────────┬───────────┘                                         │
-│              │                                                     │
-│       ┌──────┴──────┐                                              │
-│       ↓             ↓                                              │
-│     YES             NO                                             │
-│       ↓             ↓                                              │
-│  Continue       Re-teach /                                         │
-│ Independently   Practice                                            │
-│                     │                                              │
-│                     └──────────────→ Adapt ↺                       │
-│                                                                    │
-└────────────────────────────────────────────────────────────────────┘
+```bash
+cd frontend
+npm install
+npm run dev      # Vite dev server on http://localhost:3000
+```
+
+Open **http://localhost:3000**. The Vite dev server proxies all `/api/*` requests to the FastAPI backend on port 8000 automatically.
+
+> **Note:** You can use the app without any API key — it falls back to an offline mock LLM with a built-in question bank covering 12 CS/ML concepts.
+
+---
+
+## 2. Environment Variables
+
+Copy `.env.example` to `.env` and fill in what you need.
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `GEMINI_API_KEY` | No | — | Google Gemini API key. Get one free at [aistudio.google.com](https://aistudio.google.com/app/apikey). |
+| `OPENAI_API_KEY` | No | — | OpenAI (or compatible) API key. |
+| `OPENAI_BASE_URL` | No | `https://api.openai.com/v1` | Override for Groq, DeepSeek, Ollama, etc. |
+| `SAGE_LLM_PROVIDER` | No | `auto` | `auto` / `gemini` / `openai` / `mock` |
+| `SAGE_LLM_MODEL` | No | provider default | E.g. `gemini-1.5-pro`, `gpt-4o-mini` |
+| `ALLOWED_ORIGINS` | No | `*` | Comma-separated frontend origins for CORS. Set this in production. |
+| `PORT` | No | `8000` | Hosting platforms set this automatically. |
+| `SAGE_DEV` | No | — | Set to `true` to enable uvicorn hot-reload (dev only). |
+
+**Provider selection logic:** `auto` picks Gemini if `GEMINI_API_KEY` is set, otherwise OpenAI if `OPENAI_API_KEY` is set, otherwise the offline mock.
+
+---
+
+## 3. Project Structure
+
+```
+minimal-effort/
+├── api/                    # FastAPI app — all HTTP routes
+│   └── server.py           # Entry point: create_app(), serves frontend/dist in prod
+├── orchestrator/           # SAGEAppOrchestrator — wires all 9 agents together
+├── core/                   # Shared infra: LLM provider factory, JSON state store
+├── active_recall/          # Question generation and self-evaluation agent
+├── planner/                # Curriculum planning and mastery evaluation
+├── diagnostic/             # Error classification agent
+├── evaluation/             # Answer scoring and mastery tracking
+├── nudge/                  # Hint dependency management
+├── rag/                    # Retrieval-augmented generation (TF-IDF or ChromaDB)
+│   └── documents/          # 12 educational .txt files (DSA + Python/ML)
+├── analytics/              # Per-student and system-wide metrics
+├── architecture/           # Shared interfaces and data contracts
+├── data/                   # Runtime state (auto-created, gitignored)
+├── docs/                   # Architecture and integration docs
+├── frontend/               # React + Vite + Tailwind UI
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── api.js          # All backend calls
+│   │   └── components/     # Dashboard, Practice, Chat, Analytics views
+│   └── dist/               # Built output (gitignored, generated by npm run build)
+├── requirements.txt        # Python dependencies
+├── Dockerfile              # 2-stage build (Node → Python)
+├── Procfile                # For Railway / Heroku
+└── .env.example            # Environment variable template
 ```
 
 ---
 
-# 🧩 Multi-Agent Architecture
+## 4. Architecture Overview
 
-Each SAGE agent is responsible for a specific part of the learning process.
+SAGE runs a multi-agent loop for each student interaction:
 
-```text
-                         ┌──────────────────────┐
-                         │     👩‍🎓 Student      │
-                         └──────────┬───────────┘
-                                    │
-                                    ▼
-                    ┌─────────────────────────────┐
-                    │  Orchestrator & Chat UI     │
-                    │        Module 9             │
-                    └─────────────┬───────────────┘
-                                  │
-                ┌─────────────────┼─────────────────┐
-                │                 │                 │
-                ▼                 ▼                 ▼
-        ┌───────────────┐ ┌───────────────┐ ┌────────────────┐
-        │ Student       │ │ Diagnostic &   │ │ Strategy &     │
-        │ Context       │ │ Gap Identifier │ │ Curriculum     │
-        │ Agent         │ │               │ │ Planner        │
-        └───────┬───────┘ └───────┬───────┘ └───────┬────────┘
-                │                 │                 │
-                └─────────────────┼─────────────────┘
-                                  ▼
-                    ┌─────────────────────────────┐
-                    │ Content Retrieval & RAG     │
-                    │          Module 4           │
-                    └─────────────┬───────────────┘
-                                  │
-                                  ▼
-                    ┌─────────────────────────────┐
-                    │ Active Recall & Practice    │
-                    │          Module 5           │
-                    └─────────────┬───────────────┘
-                                  │
-                                  ▼
-                    ┌─────────────────────────────┐
-                    │ Evaluation & Mastery        │
-                    │          Module 6           │
-                    └─────────────┬───────────────┘
-                                  │
-                                  ▼
-                    ┌─────────────────────────────┐
-                    │ Nudge & Dependency          │
-                    │ Management Module 7         │
-                    └─────────────┬───────────────┘
-                                  │
-                                  ▼
-                    ┌─────────────────────────────┐
-                    │ Analytics & Evaluation      │
-                    │          Module 8           │
-                    └─────────────┬───────────────┘
-                                  │
-                                  ▼
-                         ┌──────────────────┐
-                         │ Adapt Learning ↺ │
-                         └──────────────────┘
+```
+Student action
+     │
+     ▼
+SAGEAppOrchestrator
+     ├── StrategyCurriculumAgent  → builds/updates the learning path
+     ├── RAGPipeline              → retrieves relevant educational context
+     ├── ActiveRecallGenerator    → generates questions via LLM
+     ├── DiagnosticAgent          → classifies errors in student answers
+     ├── EvaluationMasteryAgent   → scores answers, tracks mastery
+     ├── NudgeDependencyAgent     → manages progressive hints
+     └── Analytics                → records metrics per session
+```
+
+All student state (profile, learning plan, question history, chat) is persisted in `data/sage_state.json`. On first run the store is seeded with two default student profiles.
+
+**RAG backend:** The app uses a built-in TF-IDF retriever over `rag/local_index.json` by default (zero extra dependencies). Install `chromadb` and `sentence-transformers` to upgrade to vector search.
+
+---
+
+## 5. Hosting / Deployment
+
+### Option A — Railway (recommended, free tier)
+
+Railway automatically detects the `Procfile` and can build the Python backend directly. The frontend must be built before deploy — add a `nixpacks.toml` or use a build command.
+
+1. Push your code to GitHub.
+2. Go to [railway.app](https://railway.app) → **New Project → Deploy from GitHub repo**.
+3. Set environment variables in the Railway dashboard (Settings → Variables):
+   ```
+   GEMINI_API_KEY=your-key
+   ALLOWED_ORIGINS=https://your-railway-domain.up.railway.app
+   ```
+4. Add a **build command** in Railway settings:
+   ```
+   cd frontend && npm ci && npm run build && cd ..
+   ```
+5. Railway uses the `Procfile` to start the server: `uvicorn api.server:app --host 0.0.0.0 --port $PORT`
+6. The FastAPI server serves the built `frontend/dist` automatically.
+
+---
+
+### Option B — Render
+
+1. Push to GitHub.
+2. Create a **Web Service** on [render.com](https://render.com).
+3. Set:
+   - **Build command:** `cd frontend && npm ci && npm run build && cd .. && pip install -r requirements.txt`
+   - **Start command:** `uvicorn api.server:app --host 0.0.0.0 --port $PORT`
+4. Add environment variables in the Render dashboard.
+
+---
+
+### Option C — Docker (self-hosted / VPS)
+
+The `Dockerfile` performs a 2-stage build: Node 20 builds the frontend, Python 3.11-slim runs the server. The final image is ~300 MB.
+
+```bash
+# Build
+docker build -t sage-app .
+
+# Run
+docker run -p 8000:8000 \
+  -e GEMINI_API_KEY=your-key \
+  -e ALLOWED_ORIGINS=https://yourdomain.com \
+  -v $(pwd)/data:/app/data \
+  sage-app
+```
+
+The `-v` volume mount persists student state between container restarts. Without it, state resets on every restart.
+
+Open **http://localhost:8000** — the backend serves the React frontend directly.
+
+---
+
+### Option D — Heroku
+
+```bash
+# Install Heroku CLI, then:
+heroku create your-app-name
+heroku config:set GEMINI_API_KEY=your-key
+heroku config:set ALLOWED_ORIGINS=https://your-app-name.herokuapp.com
+
+# Add a Node buildpack to build the frontend, then Python buildpack to run the server
+heroku buildpacks:add --index 1 heroku/nodejs
+heroku buildpacks:add --index 2 heroku/python
+
+# Add a package.json build script at the root so Heroku's Node buildpack triggers npm build
+# (see note below)
+git push heroku main
+```
+
+> **Heroku note:** Heroku runs each buildpack in sequence. The Node buildpack will run `npm install` + `npm build` if there is a root-level `package.json` with a `build` script. The simplest approach is to use the Docker option instead.
+
+---
+
+## 6. Adding a Real LLM Key
+
+**At startup (recommended):**
+
+```powershell
+# Windows PowerShell
+$env:GEMINI_API_KEY = "your-key-here"
+python -m uvicorn api.server:app --host 0.0.0.0 --port 8000
+```
+
+**At runtime (no restart needed):**
+
+```bash
+curl -X POST http://localhost:8000/api/config/llm \
+  -H "Content-Type: application/json" \
+  -d '{"provider": "gemini"}'
+```
+
+This only works if `GEMINI_API_KEY` is already in the environment. Check the response's `active_provider` field to confirm.
+
+**Verify:**
+
+```bash
+curl http://localhost:8000/api/health
+# → {"status":"ok","llm_provider":"gemini","has_gemini_key":true,...}
 ```
 
 ---
 
-# 📚 Learning Philosophy
+## 7. Running Tests
 
-SAGE is based on three major principles:
-
-## 1. 🎯 Outcome > Engagement
-
-SAGE prioritizes actual learning outcomes over maximizing the amount of time a student spends interacting with the system.
-
-The system focuses on:
-
-* Active recall
-* Concept mastery
-* Error correction
-* Practice
-* Independent problem-solving
-* Long-term retention
-
-The objective is **learning effectiveness**, not interaction time.
-
----
-
-## 2. 🧠 Active Recall
-
-Instead of continuously explaining concepts, SAGE encourages students to actively retrieve information.
-
-The system can:
-
-* Ask targeted questions.
-* Generate practice problems.
-* Revisit previously incorrect concepts.
-* Increase or decrease difficulty based on performance.
-* Test understanding before providing additional explanations.
-
----
-
-## 3. 🚫 Non-Addictive by Design
-
-SAGE avoids engagement mechanisms such as:
-
-* ❌ Streaks
-* ❌ Leaderboards
-* ❌ Artificial points
-* ❌ Endless recommendations
-* ❌ Engagement-based rewards
-
-Instead, SAGE uses:
-
-* ✅ Clear learning objectives
-* ✅ Personalized learning paths
-* ✅ Individual progress tracking
-* ✅ Mastery-based progression
-* ✅ Sessions that can end once the learning goal is achieved
-
----
-
-# 🔁 Mastery-Based Adaptation
-
-SAGE continuously evaluates whether the student has achieved the required level of understanding.
-
-```text
-                    Student Attempts
-                          │
-                          ▼
-                 ┌─────────────────┐
-                 │    Evaluate     │
-                 └────────┬────────┘
-                          │
-                          ▼
-                 ┌─────────────────┐
-                 │ Mastery Level   │
-                 │    Updated      │
-                 └────────┬────────┘
-                          │
-                 ┌────────▼────────┐
-                 │  Mastered?      │
-                 └───────┬─┬────────┘
-                         │ │
-                    YES  │ │  NO
-                         │ │
-             ┌───────────┘ └───────────┐
-             ▼                         ▼
-      Continue to next          Identify specific
-          concept                    knowledge gap
-             │                         │
-             ▼                         ▼
-      Independent              Re-teach / Practice
-       learning                       │
-                                       ▼
-                                  Re-evaluate
-                                       │
-                                       └──────↺
+```bash
+# From the repo root
+python -m pytest active_recall/tests/ -v
 ```
 
----
-
-# 📊 Key Metrics
-
-SAGE can measure learning effectiveness using metrics such as:
-
-| Metric                      | Purpose                                                     |
-| --------------------------- | ----------------------------------------------------------- |
-| **Mastery Score**           | Measures understanding of a concept                         |
-| **Pre-Test Score**          | Establishes the student's initial knowledge                 |
-| **Post-Test Score**         | Measures improvement after learning                         |
-| **Attempt Count**           | Tracks practice effort                                      |
-| **Error Rate**              | Identifies recurring mistakes                               |
-| **Hint Dependency**         | Measures reliance on AI assistance                          |
-| **Retention Score**         | Measures long-term knowledge retention                      |
-| **Time to Mastery**         | Measures efficiency of the learning process                 |
-| **Independent Performance** | Measures the student's ability to solve problems without AI |
-
----
-
-# 🛠️ Proposed Technology Stack
-
-### AI & LLM
-
-* Large Language Models (LLMs)
-* Diagnostic prompting
-* Question generation
-* Personalized feedback
-
-### Agent Framework
-
-* LangChain
-* CrewAI
-* Multi-agent orchestration
-
-### Knowledge Retrieval
-
-* RAG — Retrieval-Augmented Generation
-* ChromaDB
-* Vector databases
-* Educational knowledge base
-* Concept maps
-
-### Data & Memory
-
-* Persistent learner memory
-* Student profile database
-* Performance history
-* Mistake logs
-* Mastery tracking
-
-### Analytics
-
-* Learning outcome metrics
-* Performance analytics
-* Retention analysis
-* Dependency analysis
-
----
-
-# 🌟 What Makes SAGE Different?
-
-| Traditional AI Tutor       | SAGE                                     |
-| -------------------------- | ---------------------------------------- |
-| Answers questions          | Builds mastery                           |
-| Mostly reactive            | Goal-oriented                            |
-| Single-turn interaction    | Continuous feedback loop                 |
-| Generic responses          | Personalized learning                    |
-| Explanation-focused        | Explanation + practice + evaluation      |
-| Measures interaction       | Measures learning outcomes               |
-| Can encourage repeated use | Designed to support independent learning |
-| Limited learner memory     | Persistent learner context               |
-| Static teaching approach   | Adaptive teaching strategy               |
-
----
-
-# 🎓 Example Learning Journey
-
-A student wants to learn **Binary Search Trees**.
-
-```text
-Student:
-"I want to learn Binary Search Trees."
-              │
-              ▼
-┌───────────────────────────┐
-│ Student Context Agent     │
-│ Understands background    │
-└─────────────┬─────────────┘
-              ▼
-┌───────────────────────────┐
-│ Diagnostic Agent          │
-│ Finds knowledge gaps      │
-└─────────────┬─────────────┘
-              ▼
-┌───────────────────────────┐
-│ Strategy Agent            │
-│ Creates learning path     │
-└─────────────┬─────────────┘
-              ▼
-┌───────────────────────────┐
-│ RAG Knowledge Base        │
-│ Retrieves relevant        │
-│ explanations/examples    │
-└─────────────┬─────────────┘
-              ▼
-┌───────────────────────────┐
-│ Practice Generator        │
-│ Creates targeted problems │
-└─────────────┬─────────────┘
-              ▼
-┌───────────────────────────┐
-│ Evaluation Agent          │
-│ Checks student's answers  │
-└─────────────┬─────────────┘
-              ▼
-        ┌──────────────┐
-        │   Mastered?  │
-        └──────┬───────┘
-           YES│   │NO
-              │   │
-              │   ▼
-              │ Re-teach / Practice
-              │   │
-              │   └──────────↺
-              ▼
-       Next Learning Goal
-```
-
----
-
-# 🚀 Core Vision
-
-SAGE is not designed to become a student's permanent dependency.
-
-Instead, the system progressively reduces the amount of assistance required by the learner.
-
-```text
-High AI Assistance
-        │
-        ▼
-Guided Learning
-        │
-        ▼
-Targeted Practice
-        │
-        ▼
-Reduced Hints
-        │
-        ▼
-Independent Problem Solving
-        │
-        ▼
-🎓 Independent Learner
-```
-
-> **SAGE measures success by how much the student can do without SAGE.**
-
----
-
-# 👥 Team & Responsibilities
-
-| Member        | Responsibility                           |
-| ------------- | ---------------------------------------- |
-| **Samhitha**  | Student Context & Profile Agent          |
-| **Srihitha**  | Diagnostic & Gap Identifier              |
-| **Jetin**     | Strategy & Curriculum Planning Agent     |
-| **Jaishna**   | Content Retrieval & Knowledge Base (RAG) |
-| **Vaishnavi** | Active Recall & Practice Generator       |
-| **Vikhyath**  | Evaluation & Mastery Tracker             |
-| **Aniketh**   | Nudge & Dependency Management Agent      |
-| **Sushmitha** | System Evaluation & Analytics            |
-| **Sahasra**   | Orchestrator & Student Chat Interface    |
-| **Tanushree** | Student Dashboard and user experience    |
----
-
-# 📌 Summary
-
-**SAGE — Adaptive AI Learning & Mastery System** transforms AI tutoring from a simple question-answering system into a **closed-loop, mastery-oriented learning platform**.
-
-The system:
-
-```text
-Understand
-    ↓
-Diagnose
-    ↓
-Plan
-    ↓
-Teach
-    ↓
-Practice
-    ↓
-Evaluate
-    ↓
-Adapt
-    ↓
-Master
-    ↓
-Independent Learning
-```
-
-Its central principle is simple:
-
-> ## 🧠 Teach less over time. Enable more over time.
+The test suite uses a mock LLM and does not require any API key.

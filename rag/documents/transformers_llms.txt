@@ -1,0 +1,11 @@
+Transformers & Large Language Models (LLMs)
+
+Transformers replace sequential recurrence with Self-Attention, enabling parallel token processing and long-range dependency modeling.
+
+Scaled Dot-Product Attention:
+Attention(Q, K, V) = softmax((Q K^T) / sqrt(d_k)) V.
+Dividing by sqrt(d_k) keeps dot-product variance near 1 so softmax does not saturate into tiny vanishing gradients for large d_k.
+
+Multi-head attention projects Q, K, V into multiple subspaces to capture different syntactic and semantic relationships simultaneously.
+Retrieval-Augmented Generation (RAG) grounds LLM responses in external verified documents to reduce hallucination and keep knowledge current.
+

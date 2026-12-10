@@ -1,0 +1,10 @@
+Supervised Learning Foundations & Regression
+
+Supervised learning maps inputs X to target outputs y using labeled training examples.
+In Linear Regression, predictions follow y_hat = w^T x + b, typically trained by minimizing Mean Squared Error (MSE).
+
+Generalization & Overfitting:
+A model with too much capacity can memorize noise in training data (low training error, high test error = overfitting).
+Always split data into training, validation, and held-out test sets before fitting scalers or feature selectors to prevent data leakage.
+Regularization (L1 Lasso for sparse weights; L2 Ridge for small shrunk weights) controls model complexity.
+

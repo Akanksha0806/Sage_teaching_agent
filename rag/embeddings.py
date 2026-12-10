@@ -1,9 +1,19 @@
 
-from sentence_transformers import SentenceTransformer
+try:
+    from sentence_transformers import SentenceTransformer  # type: ignore
+    _HAS_SENTENCE_TRANSFORMERS = True
+except ImportError:
+    SentenceTransformer = None  # type: ignore
+    _HAS_SENTENCE_TRANSFORMERS = False
 
 
 class EmbeddingModel:
     def __init__(self):
+        if not _HAS_SENTENCE_TRANSFORMERS:
+            raise ImportError(
+                "sentence-transformers is not installed. "
+                "Run: pip install sentence-transformers"
+            )
         self.model = SentenceTransformer("all-MiniLM-L6-v2")
 
     def generate_embeddings(self, texts):

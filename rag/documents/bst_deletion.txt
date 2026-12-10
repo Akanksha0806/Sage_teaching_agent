@@ -1,0 +1,16 @@
+BST Deletion Cases & Successor Re-linking
+
+Deleting a key from a Binary Search Tree must preserve the BST ordering invariant across three cases:
+
+Case 1 — Leaf node (0 children):
+Remove the node directly by setting its parent's pointer to null.
+
+Case 2 — Single child (1 child):
+Bypass the deleted node by linking its parent directly to its single child (preserving that child's entire subtree).
+
+Case 3 — Two children (2 children):
+Cannot simply unlink the node because both subtrees must remain ordered.
+1. Find the in-order successor (the leftmost/minimum node in the right subtree) or the in-order predecessor (rightmost/maximum node in the left subtree).
+2. Copy the successor's key into the node being deleted.
+3. Delete the original successor node. Because the in-order successor is the leftmost node in the right subtree, its left pointer is always null, so deleting it reduces cleanly to Case 1 or Case 2 (re-linking its optional right subtree to its parent).
+

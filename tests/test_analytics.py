@@ -2,7 +2,7 @@
 
 import unittest
 
-from ..analytics import (
+from analytics import (
     AnalyticsRecord,
     accuracy,
     attempt_count,
@@ -24,7 +24,7 @@ from ..analytics import (
     score,
     time_to_mastery,
 )
-from ..models import DiagnosticConceptResult, DiagnosticResult, PerformanceFeedback
+from planner.models import DiagnosticConceptResult, DiagnosticResult, PerformanceFeedback
 
 
 def make_record(**overrides):

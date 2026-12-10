@@ -1,0 +1,15 @@
+Binary Search Trees (BST) & Traversals
+
+A Binary Search Tree is a node-based binary tree satisfying the BST invariant at every node:
+- All keys in the left subtree are strictly less than the node's key.
+- All keys in the right subtree are strictly greater than the node's key.
+- Both left and right subtrees are themselves valid BSTs.
+
+Core operations (search, insert) follow a single root-to-leaf path in O(h) time, where h is tree height.
+For a balanced BST, h = O(log n). For a skewed tree (e.g., inserting sorted keys), h = O(n).
+
+Traversals:
+- In-order (Left, Root, Right): outputs BST keys in sorted ascending order.
+- Pre-order (Root, Left, Right): useful for serializing or copying tree structure.
+- Post-order (Left, Right, Root): useful for bottom-up deletion or computing subtree sizes/heights.
+
