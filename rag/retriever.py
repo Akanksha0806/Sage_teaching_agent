@@ -52,7 +52,7 @@ class Retriever:
 
         self._records: Dict[str, Dict[str, Any]] = {}
 
-        if use_vector_db and _HAS_VECTOR_DEPS:
+        if use_vector_db and _HAS_VECTOR_DEPS and not is_vercel:
             try:
                 self.client = chromadb.PersistentClient(path=str(persist_dir))
                 # Use sentence-transformers if PyTorch DLLs are available,
