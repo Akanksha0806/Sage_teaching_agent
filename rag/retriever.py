@@ -44,11 +44,12 @@ class Retriever:
         use_vector_db: bool = True,
     ):
         self.backend = "local_tfidf"
-        if os.getenv("VERCEL") or os.getenv("VERCEL_ENV"):
+        is_vercel = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+        if is_vercel:
             self.fallback_index_path = Path("/tmp/sage_local_index.json")
             persist_dir = "/tmp/sage_chroma_db"
         else:
-            self.fallback_index_path = Path(fallback_index_path)    
+            self.fallback_index_path = Path(fallback_index_path)
 
         self._records: Dict[str, Dict[str, Any]] = {}
 
