@@ -10,3 +10,4 @@ uvicorn[standard]>=0.29.0
 # PyTorch-based embeddings (requires PyTorch DLLs to be loadable on the host).
 chromadb>=0.5.0
 # sentence-transformers>=3.0.0
+supabase

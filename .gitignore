@@ -6,4 +6,5 @@ rag/local_index.json
 data/
 frontend/node_modules/
 frontend/dist/
+venv/
 .env
