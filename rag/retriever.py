@@ -1,7 +1,7 @@
 """Vector & lexical retriever with ChromaDB support and zero-dependency TF-IDF fallback."""
 
 from __future__ import annotations
-
+import os
 import json
 import math
 import re
@@ -44,7 +44,12 @@ class Retriever:
         use_vector_db: bool = True,
     ):
         self.backend = "local_tfidf"
-        self.fallback_index_path = Path(fallback_index_path)
+        if os.getenv("VERCEL"):
+            self.fallback_index_path = Path("/tmp/sage_local_index.json")
+            persist_dir = "/tmp/sage_chroma_db"
+        else:
+            self.fallback_index_path = Path(fallback_index_path)
+
         self._records: Dict[str, Dict[str, Any]] = {}
 
         if use_vector_db and _HAS_VECTOR_DEPS:
