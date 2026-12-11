@@ -1,7 +1,7 @@
 """Unified SAGE Multi-Agent Application Orchestrator."""
 
 from __future__ import annotations
-
+import os
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -89,10 +89,19 @@ class SAGEAppOrchestrator:
         llm_model: Optional[str] = None,
         rag_pipeline: Optional[RAGPipeline] = None,
     ):
-        self.data_dir = Path(data_dir)
+        is_vercel = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+
+        if is_vercel:
+            self.data_dir = Path("/tmp/sage_data")
+        else:
+            self.data_dir = Path(data_dir)
+
         self.data_dir.mkdir(parents=True, exist_ok=True)
 
-        self.store = SAGEStateStore(state_path=self.data_dir / "sage_state.json")
+        self.store = SAGEStateStore(
+            state_path=self.data_dir / "sage_state.json"
+        )
+
         self.llm_client, self.llm_provider_name = resolve_llm_client(
             provider=llm_provider,
             model=llm_model,
