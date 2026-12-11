@@ -44,11 +44,11 @@ class Retriever:
         use_vector_db: bool = True,
     ):
         self.backend = "local_tfidf"
-        if os.getenv("VERCEL"):
+        if os.getenv("VERCEL") or os.getenv("VERCEL_ENV"):
             self.fallback_index_path = Path("/tmp/sage_local_index.json")
             persist_dir = "/tmp/sage_chroma_db"
         else:
-            self.fallback_index_path = Path(fallback_index_path)
+            self.fallback_index_path = Path(fallback_index_path)    
 
         self._records: Dict[str, Dict[str, Any]] = {}
 
@@ -124,7 +124,9 @@ class Retriever:
                 "concept_id": doc.get("concept_id", ""),
                 "chunk_index": int(doc.get("chunk_index", index)),
             }
-
+        print("VERCEL:", os.getenv("VERCEL"))
+        print("VERCEL_ENV:", os.getenv("VERCEL_ENV"))
+        print("Fallback path:", self.fallback_index_path)
         self.fallback_index_path.parent.mkdir(parents=True, exist_ok=True)
         self.fallback_index_path.write_text(
             json.dumps(list(self._records.values()), indent=2),
